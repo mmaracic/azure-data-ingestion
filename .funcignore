@@ -1,0 +1,13 @@
+.git
+.gitignore
+.vscode
+.venv
+.env
+.env.example
+local.settings.json
+**/__pycache__/
+**/*.pyc
+uv.lock
+pyproject.toml
+ruff.toml
+README.md

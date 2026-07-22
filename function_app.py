@@ -1,6 +1,5 @@
 import azure.functions as func
-import datetime
-import json
-import logging
 
-app = func.FunctionApp()
+from src.fastapi_app import app as fastapi_app
+
+app = func.AsgiFunctionApp(app=fastapi_app, http_auth_level=func.AuthLevel.FUNCTION)

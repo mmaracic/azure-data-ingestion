@@ -1,0 +1,29 @@
+info:
+  name: PostInputToCollection
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:7072/post_input?container_name=test&topic_name=test_topic
+  params:
+    - name: container_name
+      value: test
+      type: query
+    - name: topic_name
+      value: test_topic
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+        "text": "this is a test",
+        "test_attempt": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
