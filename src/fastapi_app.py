@@ -50,7 +50,44 @@ async def post_input(
     )
     service: InputProcessingService = request.app.state.service
     try:
-        processed_data = service.process_input(data, container_name, topic_name)
+        processed_data = service.add_input_to_container(
+            data, container_name, topic_name
+        )
+        return processed_data
+    except Exception as e:
+        logger.exception("Error processing request")
+        return JSONResponse(
+            status_code=500, content={"error": type(e).__name__, "detail": str(e)}
+        )
+
+
+@app.post("/post_limited_input")
+async def post_limited_input(
+    request: Request,
+    data: Annotated[dict[str, Any], Body()],
+    container_name: str,
+    topic_name: str,
+    limit: int,
+):
+    logger.info(
+        "Received request with container_name: %s, topic_name: %s and limit: %d",
+        container_name,
+        topic_name,
+        limit,
+    )
+    if limit <= 0:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "error": "Invalid limit",
+                "detail": "Limit must be greater than 0",
+            },
+        )
+    service: InputProcessingService = request.app.state.service
+    try:
+        processed_data = service.add_input_to_lmited_container(
+            data, container_name, topic_name, limit=limit
+        )
         return processed_data
     except Exception as e:
         logger.exception("Error processing request")

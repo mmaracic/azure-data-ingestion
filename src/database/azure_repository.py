@@ -110,6 +110,45 @@ class AzureRepository:
         """
         query = f"SELECT * FROM c ORDER BY c._ts DESC OFFSET 0 LIMIT {limit}"
         items = list(
-            self.get_container(container_name).query_items(query=query, enable_cross_partition_query=True)
+            self.get_container(container_name).query_items(
+                query=query, enable_cross_partition_query=True
+            )
+        )
+        return items
+
+    def count_items(self, container_name: str) -> int:
+        """Count the number of items in the specified container.
+
+        Args:
+            container_name (str): The name of the container to count items in.
+
+        Returns:
+            int: The number of items in the container.
+
+        """
+        query = "SELECT VALUE COUNT(1) FROM c"
+        results = list(
+            self.get_container(container_name).query_items(
+                query=query, enable_cross_partition_query=True
+            )
+        )
+        return results[0] if results else 0
+
+    def read_oldest_items(self, limit: int, container_name: str) -> list[dict]:
+        """Retrieve the N oldest items based on _ts timestamp.
+
+        Args:
+            limit (int): The number of oldest items to retrieve.
+            container_name (str): The name of the container from which to retrieve items.
+
+        Returns:
+            list[dict]: List of the oldest items ordered by timestamp ascending.
+
+        """
+        query = f"SELECT * FROM c ORDER BY c._ts ASC OFFSET 0 LIMIT {limit}"
+        items = list(
+            self.get_container(container_name).query_items(
+                query=query, enable_cross_partition_query=True
+            )
         )
         return items
